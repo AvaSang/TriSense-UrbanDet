@@ -1,0 +1,117 @@
+diff --git a/projects/models/co_deformable_detr_head.py b/projects/models/co_deformable_detr_head.py
+index 109fd1b..7696511 100644
+--- a/projects/models/co_deformable_detr_head.py
++++ b/projects/models/co_deformable_detr_head.py
+@@ -981,7 +981,7 @@ class CoDeformDETRHead(DETRHead):
+                                        img_h]).unsqueeze(0)
+         pos_gt_bboxes_normalized = sampling_result.pos_gt_bboxes / factor
+         pos_gt_bboxes_targets = bbox_xyxy_to_cxcywh(pos_gt_bboxes_normalized)
+-        bbox_targets[pos_inds] = pos_gt_bboxes_targets
++        bbox_targets[pos_inds] = pos_gt_bboxes_targets.to(dtype=bbox_targets.dtype)
+ 
+         return (labels, label_weights, bbox_targets, bbox_weights, pos_inds,
+                 neg_inds)
+@@ -1051,7 +1051,8 @@ class CoDeformDETRHead(DETRHead):
+ 
+         if with_nms:
+             cfg = self.test_cfg
+-            det_bboxes, keep_idxs = batched_nms(det_bboxes, scores, det_labels, cfg.nms)
++            det_bboxes, keep_idxs = batched_nms(
++                det_bboxes.float(), scores.float(), det_labels, cfg.nms)
+             det_bboxes = det_bboxes[:cfg.max_per_img]
+             det_labels = det_labels[keep_idxs][:cfg.max_per_img]
+             return det_bboxes, det_labels
+diff --git a/projects/models/co_dino_head.py b/projects/models/co_dino_head.py
+index 11e53a9..3299324 100644
+--- a/projects/models/co_dino_head.py
++++ b/projects/models/co_dino_head.py
+@@ -253,6 +253,8 @@ class CoDINOHead(CoDeformDETRHead):
+ 
+     def loss_dn_single(self, dn_cls_scores, dn_bbox_preds, gt_bboxes_list,
+                        gt_labels_list, img_metas, dn_meta):
++        dn_cls_scores = dn_cls_scores.float()
++        dn_bbox_preds = dn_bbox_preds.float()
+         num_imgs = dn_cls_scores.size(0)
+         bbox_preds_list = [dn_bbox_preds[i] for i in range(num_imgs)]
+         cls_reg_targets = self.get_dn_target(bbox_preds_list, gt_bboxes_list,
+@@ -279,7 +281,7 @@ class CoDINOHead(CoDeformDETRHead):
+             bg_class_ind = self.num_classes
+             pos_inds = ((labels >= 0)
+                         & (labels < bg_class_ind)).nonzero().squeeze(1)
+-            scores = label_weights.new_zeros(labels.shape)
++            scores = cls_scores.new_zeros(labels.shape)
+             pos_bbox_targets = bbox_targets[pos_inds]
+             pos_decode_bbox_targets = bbox_cxcywh_to_xyxy(pos_bbox_targets)
+             pos_bbox_pred = dn_bbox_preds.reshape(-1, 4)[pos_inds]
+@@ -287,7 +289,7 @@ class CoDINOHead(CoDeformDETRHead):
+             scores[pos_inds] = bbox_overlaps(
+                 pos_decode_bbox_pred.detach(),
+                 pos_decode_bbox_targets,
+-                is_aligned=True)
++                is_aligned=True).to(dtype=scores.dtype)
+             loss_cls = self.loss_cls(
+                 cls_scores, (labels, scores),
+                 weight=label_weights,
+@@ -380,7 +382,7 @@ class CoDINOHead(CoDeformDETRHead):
+                                           img_h]).unsqueeze(0)
+         gt_bboxes_normalized = gt_bboxes / factor
+         gt_bboxes_targets = bbox_xyxy_to_cxcywh(gt_bboxes_normalized)
+-        bbox_targets[pos_inds] = gt_bboxes_targets.repeat([num_groups, 1])
++        bbox_targets[pos_inds] = gt_bboxes_targets.to(dtype=bbox_targets.dtype).repeat([num_groups, 1])
+ 
+         return (labels, label_weights, bbox_targets, bbox_weights, pos_inds,
+                 neg_inds)
+@@ -512,6 +514,8 @@ class CoDINOHead(CoDeformDETRHead):
+             dict[str, Tensor]: A dictionary of loss components for outputs from
+                 a single decoder layer.
+         """
++        cls_scores = cls_scores.float()
++        bbox_preds = bbox_preds.float()
+         num_imgs = cls_scores.size(0)
+         cls_scores_list = [cls_scores[i] for i in range(num_imgs)]
+         bbox_preds_list = [bbox_preds[i] for i in range(num_imgs)]
+@@ -538,7 +542,7 @@ class CoDINOHead(CoDeformDETRHead):
+         bg_class_ind = self.num_classes
+         pos_inds = ((labels >= 0)
+                     & (labels < bg_class_ind)).nonzero().squeeze(1)
+-        scores = label_weights.new_zeros(labels.shape)
++        scores = cls_scores.new_zeros(labels.shape)
+         pos_bbox_targets = bbox_targets[pos_inds]
+         pos_decode_bbox_targets = bbox_cxcywh_to_xyxy(pos_bbox_targets)
+         pos_bbox_pred = bbox_preds.reshape(-1, 4)[pos_inds]
+@@ -546,7 +550,7 @@ class CoDINOHead(CoDeformDETRHead):
+         scores[pos_inds] = bbox_overlaps(
+             pos_decode_bbox_pred.detach(),
+             pos_decode_bbox_targets,
+-            is_aligned=True)
++            is_aligned=True).to(dtype=scores.dtype)
+         loss_cls = self.loss_cls(
+             cls_scores, (labels, scores),
+             weight=label_weights,
+@@ -613,6 +617,8 @@ class CoDINOHead(CoDeformDETRHead):
+             dict[str, Tensor]: A dictionary of loss components for outputs from
+                 a single decoder layer.
+         """
++        cls_scores = cls_scores.float()
++        bbox_preds = bbox_preds.float()
+         num_imgs = cls_scores.size(0)
+         num_q = cls_scores.size(1)
+         try:
+@@ -640,7 +646,7 @@ class CoDINOHead(CoDeformDETRHead):
+         bg_class_ind = self.num_classes
+         pos_inds = ((labels >= 0)
+                     & (labels < bg_class_ind)).nonzero().squeeze(1)
+-        scores = label_weights.new_zeros(labels.shape)
++        scores = cls_scores.new_zeros(labels.shape)
+         pos_bbox_targets = bbox_targets[pos_inds]
+         pos_decode_bbox_targets = bbox_cxcywh_to_xyxy(pos_bbox_targets)
+         pos_bbox_pred = bbox_preds.reshape(-1, 4)[pos_inds]
+@@ -648,7 +654,7 @@ class CoDINOHead(CoDeformDETRHead):
+         scores[pos_inds] = bbox_overlaps(
+             pos_decode_bbox_pred.detach(),
+             pos_decode_bbox_targets,
+-            is_aligned=True)
++            is_aligned=True).to(dtype=scores.dtype)
+         loss_cls = self.loss_cls(
+             cls_scores, (labels, scores),
+             weight=label_weights,

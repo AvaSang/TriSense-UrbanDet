@@ -1,0 +1,21 @@
+TriSense-UrbanDet
+三源慧眼——面向城市场景的多模态目标检测
+Copyright 2026 TriSense-UrbanDet contributors
+
+Original project code is licensed under the Apache License, Version 2.0.
+
+Third-party notices:
+This project uses Co-DETR by SenseTime X-Lab:
+https://github.com/Sense-X/Co-DETR
+Pinned revision: 26653521e47157fdd819e764b4bb949057ea9f3b
+Copyright (c) 2022 SenseTime X-Lab
+License: MIT (full text in licenses/Co-DETR-MIT.txt).
+
+The Co-DETR-derived model configuration definitions in codetr_configs/ and
+the upstream code portions in patches/codetr-fp16.patch retain the upstream
+MIT license. The patch records local mixed-precision compatibility changes.
+The third-party source tree is not redistributed in this repository.
+
+Dependencies, datasets and pretrained/final weights have their own terms.
+The Apache-2.0 license for this project's original code does not grant rights
+to redistribute competition data, annotations, submission archives or weights.

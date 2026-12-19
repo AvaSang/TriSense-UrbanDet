@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "name": "scale1536x960",
+      "weights_sha256": "06e56f8518e86ed510b73abf9d90643fddf7c8e0d6552eb118ff8fcb9fdb0944",
+      "inference_resolution": [
+        1536,
+        960
+      ]
+    },
+    {
+      "name": "scale2048x1280",
+      "weights_sha256": "06e56f8518e86ed510b73abf9d90643fddf7c8e0d6552eb118ff8fcb9fdb0944",
+      "inference_resolution": [
+        2048,
+        1280
+      ]
+    }
+  ],
+  "decision": {
+    "method": "wbf",
+    "sources": [
+      "scale1536x960",
+      "scale2048x1280"
+    ],
+    "source_weight_policy": "equal",
+    "source_weights": [
+      1,
+      1
+    ],
+    "iou": 0.75,
+    "score_mode": "mean-all",
+    "score_blend": 0,
+    "box_power": 2,
+    "max_output": 100,
+    "map50_95": 0.6108014244482457,
+    "map50": 0.8656983887389109
+  }
+}
