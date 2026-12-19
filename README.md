@@ -1,8 +1,10 @@
 # 三源慧眼——面向城市场景的多模态目标检测
 
+**🏆 国家一等奖方案 · National First Prize Award-Winning Solution**
+
 **TriSense-UrbanDet** · [GitHub](https://github.com/AvaSang/TriSense-UrbanDet) · [Apache-2.0](LICENSE)
 
-本项目是团队获得 **国家一等奖** 的“三源慧眼——面向城市场景的多模态目标检测”方案开源仓库，包含 RGB 主基线及 [RGB/IR/Depth 双门控多模态扩展](multimodal/README.md)。
+本项目是团队最终获得 **国家一等奖的获奖方案**——“三源慧眼：面向城市场景的多模态目标检测”的开源仓库，包含 RGB 主基线及 [RGB/IR/Depth 双门控多模态扩展](multimodal/README.md)。
 
 | 方案（Phase 2） | 用户回报的线上分数 |
 | --- | ---: |
