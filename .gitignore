@@ -23,6 +23,7 @@ third_party/
 *.jpg
 *.jpeg
 *.png
+!assets/defense/cover.png
 *.tif*
 __pycache__/
 *.py[cod]

@@ -6,6 +6,18 @@
 
 我们凭借“三源慧眼——面向城市场景的多模态目标检测”项目获得了 **国家一等奖**。在这个仓库中，我们开源比赛期间使用的 RGB 主基线与 [RGB/IR/Depth 双门控多模态方案](multimodal/README.md)，分享模型设计、训练策略、推理流程及复现说明。
 
+## 答辩展示
+
+下面是我们决赛答辩时使用的 **BRAID-DINO：RGB 主导的三模态城市目标检测** 视频与演示文稿。
+
+[![BRAID-DINO 决赛答辩封面](assets/defense/cover.png)](assets/defense/BRAID-DINO_defense.pdf)
+
+**[▶ 观看 2 分钟答辩视频](assets/defense/BRAID-DINO_120s.mp4)** · **[在线预览答辩 PDF](assets/defense/BRAID-DINO_defense.pdf)** · **[下载原版 PPT](https://github.com/AvaSang/TriSense-UrbanDet/raw/refs/heads/main/assets/defense/BRAID-DINO_defense.pptx)**
+
+视频为 1080p、时长 120 秒；PPT 共 11 页。若 GitHub 页面无法播放视频，可 [下载 MP4](https://github.com/AvaSang/TriSense-UrbanDet/raw/refs/heads/main/assets/defense/BRAID-DINO_120s.mp4) 后观看。PDF 是我们为在线阅读转换的预览版，动画及原始排版请以 PPT 为准。
+
+## 比赛成绩
+
 | 我们的方案（Phase 2） | 比赛线上分数 |
 | --- | ---: |
 | grouped 1600 张，epoch16，单尺度 | 58.155 |

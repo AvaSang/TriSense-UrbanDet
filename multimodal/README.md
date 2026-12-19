@@ -6,6 +6,8 @@
 
 ## 结构与训练
 
+我们在决赛答辩中以 **BRAID-DINO** 展示这套 RGB 主导的三模态方案：[答辩视频](../assets/defense/BRAID-DINO_120s.mp4) · [PDF 预览](../assets/defense/BRAID-DINO_defense.pdf) · [原版 PPT](../assets/defense/BRAID-DINO_defense.pptx)。
+
 我们冻结 RGB ViT-L/Co-DINO 的参数，为红外与深度分别配置一个 ImageNet 初始化的 MobileNetV3-small。两路分别生成五层残差，与 RGB 特征融合。我们将投影层零初始化，空间 sigmoid 门初值设为 0.1；先限制残差 RMS，再应用门控，IR/Depth 上限分别为 RGB 特征 RMS 的 0.01/0.005。它们是幅度上限，不是类别置信度或固定融合权重。
 
 三模态共用 resize、crop、flip 几何变换。深度显式处理有效掩码和编码类型；无效深度不作为可靠残差。门控根据 RGB、辅助特征、有效区域与深度编码产生。独立 sigmoid 残差门控参考 SA-Gate 的设计方向，但不是 SA-Gate 原模型复现；参见源码的归因说明。
