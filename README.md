@@ -2,7 +2,7 @@
 
 **TriSense-UrbanDet** · [GitHub](https://github.com/AvaSang/TriSense-UrbanDet) · [Apache-2.0](LICENSE)
 
-独立整理的代码发布候选版。主方案是 **纯 RGB、单模型、两尺度 TTA**，不是后续的 RGB/IR/Depth 门控实验。
+本项目是团队获得 **国家一等奖** 的“三源慧眼——面向城市场景的多模态目标检测”方案开源仓库，包含 RGB 主基线及 [RGB/IR/Depth 双门控多模态扩展](multimodal/README.md)。
 
 | 方案（Phase 2） | 用户回报的线上分数 |
 | --- | ---: |
@@ -11,7 +11,7 @@
 | 清洗标签全量 2000 张，epoch13，两尺度 | 58.906 |
 | 清洗标签全量 2000 张，epoch15，两尺度 | **59.09** |
 
-“国一”沿用团队归档命名；59.09 是历史 Phase 2 记录，不是 Phase 3 分数，也不是本次重新测得的分数。不同阶段不能横向比较。当前版本完成代码整理和 CPU 验证；旧训练环境已清理，尚未重新完成 GPU 训练/推理验证。项目名称涵盖 RGB、红外与深度的多模态研究方向，本次首发仅包含经归档核实的 RGB 主方案；多模态扩展尚未纳入此版本。
+团队最终获得国家一等奖（获奖事实由团队确认）。59.09 对应纯 RGB 模型的历史 Phase 2 成绩；多模态扩展的历史 Phase 3 记录为 57.725，两者不能跨阶段横向比较，也不是此次开源重新测得的分数。当前版本完成代码整理及 CPU 检查；旧训练环境已清理，尚未重新完成 GPU 训练/推理验证。
 
 原创代码采用 [Apache License 2.0](LICENSE)。Co-DETR 衍生配置及补丁保留上游 MIT 许可，见 [第三方声明](NOTICE)；代码许可不涵盖比赛数据和预训练/最终模型的再分发授权。
 
@@ -113,4 +113,4 @@ python -m pytest -q
 python tools/audit_release.py
 ```
 
-CPU 测试覆盖 WBF、全局预算、导出及确定性 ZIP，不替代 GPU 端到端验证。本次 22 项测试通过；历史预测经新导出入口生成的提交与 59.09 归档 ZIP 哈希完全一致，见 [验证记录](docs/VALIDATION.md)。发布前逐项检查 [发布清单](docs/RELEASE_CHECKLIST.md)。
+CPU 测试覆盖 WBF、全局预算、导出、确定性 ZIP 及多模态归档身份，不替代 GPU 端到端验证。本次 26 项测试通过；历史 RGB 预测经新导出入口生成的提交与 59.09 归档 ZIP 哈希完全一致，见 [验证记录](docs/VALIDATION.md)。发布前逐项检查 [发布清单](docs/RELEASE_CHECKLIST.md)。

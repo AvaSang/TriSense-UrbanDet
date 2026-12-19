@@ -1,0 +1,15 @@
+{
+  "archive_date": "2026-11-11",
+  "core_sha256": {
+    "gated_auxiliary.py": "cb1ee3cfa1a3f931993756a12c2402e71f27db2682993d6dcc113817536e7339",
+    "train_gated.py": "2927b4b4da26715d7a01b172afee8b6895f74c069e847aa2774d7ec4f7002019",
+    "multimodal.py": "9fe97842f70610068069cf05e4b966789aab08994fd7bfa3bd9ec9e6c4a45eb1",
+    "mobilenet_auxiliary.py": "ac24d348fa7e7e86c063997078b9bc8ca0ffae5c4397fac1194c7ca9047cd968",
+    "eval_attention.py": "374186df0e7f75452ac66384300ed6b7c6885ba18dd76e5dfdc307de2936b425"
+  },
+  "rgb_epoch": 15,
+  "auxiliary_epochs_completed": 12,
+  "selected_joint_epoch": 7,
+  "phase3_user_reported_score": 57.725,
+  "independent_heldout_validation": false
+}

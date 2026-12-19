@@ -5,6 +5,7 @@ weight/
 weights/
 runs/
 outputs/
+output/
 logs/
 third_party/
 .env

@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {'.git', '.venv', '__pycache__', '.pytest_cache'}
-PRIVATE = {'data', 'datasets', 'weight', 'weights', 'runs', 'outputs', 'logs', 'third_party'}
+PRIVATE = {'data', 'datasets', 'weight', 'weights', 'runs', 'outputs', 'output', 'logs', 'third_party'}
 BLOCKED = {'.pth', '.pt', '.zip', '.jpg', '.jpeg', '.png', '.sqlite3', '.pem', '.key'}
 PATTERNS = [r'gh' + r'p_[A-Za-z0-9]{30,}', r'github_' + r'pat_[A-Za-z0-9_]{30,}',
             r'-----BEGIN ' + r'(?:RSA |OPENSSH )?PRIVATE KEY-----',
@@ -16,7 +16,7 @@ def main():
     checked = 0
     for p in ROOT.rglob('*'):
         rel = p.relative_to(ROOT)
-        if set(rel.parts) & EXCLUDED or rel.parts[0] in PRIVATE:
+        if set(rel.parts) & (EXCLUDED | PRIVATE):
             continue
         if p.is_symlink():
             problems.append(f'{rel}: symlink'); continue
